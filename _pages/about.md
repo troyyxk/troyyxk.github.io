@@ -90,6 +90,13 @@ redirect_from:
 
 <ul class="news-list">
   <li>
+    <span class="news-list__date">2026.12</span>
+    <span class="news-list__text">
+      <span class="rs-tag"><span class="lang-en lang-inline">Paper</span><span class="lang-zh lang-inline">论文</span></span>
+      <span class="lang-en lang-inline"><a href="{{ base_path }}/publication/2026-06-11-coder">CoDeR: Local Constraint-Compatible Retrieval Beyond Semantic Similarity</a> was accepted to <strong>AAAI 2027</strong>!</span><span class="lang-zh lang-inline">论文<a href="{{ base_path }}/publication/2026-06-11-coder">CoDeR: Local Constraint-Compatible Retrieval Beyond Semantic Similarity</a>被 <strong>AAAI 2027</strong> 接收！</span>
+    </span>
+  </li>
+  <li>
     <span class="news-list__date">2026.09</span>
     <span class="news-list__text">
       <span class="rs-tag"><span class="lang-en lang-inline">Paper</span><span class="lang-zh lang-inline">论文</span></span>
