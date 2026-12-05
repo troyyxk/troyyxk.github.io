@@ -14,7 +14,7 @@
             {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
+            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% elsif link.url == '/blog/' and page.collection == 'posts' %}selected{% elsif link.url == '/publications/' and page.collection == 'publications' %}selected{% endif %}">
               <a href="{{ domain }}{{ link.url }}"><span class="lang-en lang-inline">{{ link.title }}</span><span class="lang-zh lang-inline">{{ link.title_zh | default: link.title }}</span></a>
             </li>
           {% endfor %}

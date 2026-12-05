@@ -34,10 +34,26 @@ layout: default
           <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
           <span class="lang-en lang-inline">Back</span><span class="lang-zh lang-inline">返回</span>
         </a>
+      {% elsif page.collection == 'posts' %}
+        <div hidden
+             data-page-title-en="{{ page.title }} {{ site.title_separator }} {{ site.title }}"
+             data-page-title-zh="{{ page.title_zh | default: page.title }} {{ site.title_separator }} {{ site.title_zh | default: site.title }}"></div>
+        <a class="paper-back" href="{{ base_path }}/blog/" data-back>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span class="lang-en lang-inline">Back to Blog</span><span class="lang-zh lang-inline">返回博客</span>
+        </a>
       {% endif %}
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
-          {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+          {% if page.title %}
+            <h1 class="page__title" itemprop="headline">
+              {% if page.title_zh %}
+                <span class="lang-en lang-inline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</span><span class="lang-zh lang-inline">{{ page.title_zh | markdownify | remove: "<p>" | remove: "</p>" }}</span>
+              {% else %}
+                {{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}
+              {% endif %}
+            </h1>
+          {% endif %}
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}

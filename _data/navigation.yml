@@ -13,7 +13,7 @@
 
 main:
   # About / News / Service / Contact jump to sections of the homepage;
-  # Publications goes to the full publication list page.
+  # Publications and Blog go to dedicated standalone pages.
   - title: "About"
     title_zh: "关于"
     url: /#about-me
@@ -21,6 +21,10 @@ main:
   - title: "Publications"
     title_zh: "论文"
     url: /publications/
+
+  - title: "Blog"
+    title_zh: "博客"
+    url: /blog/
 
   - title: "News"
     title_zh: "新闻"

@@ -881,6 +881,112 @@ html[data-theme="dark"] .pub-card__image {
   font-size: 0.82rem;
 }
 
+/* Blog cards & empty state (match the publication card design language) */
+.blog-card {
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.15rem;
+  border: 1px solid var(--rs-border);
+  border-radius: var(--rs-radius);
+  background: var(--rs-card);
+  box-shadow: var(--rs-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--rs-accent-line);
+  box-shadow: var(--rs-shadow);
+}
+
+.blog-card .archive__item-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.blog-card .archive__item-title a {
+  color: var(--rs-heading);
+  text-decoration: none;
+}
+
+.blog-card .archive__item-title a:hover {
+  color: var(--rs-accent);
+  text-decoration: underline;
+}
+
+.blog-card .page__meta,
+.blog-card .page__date {
+  margin: 0 0 0.45rem;
+  color: var(--rs-muted);
+  font-size: 0.82rem;
+}
+
+.blog-card__desc,
+.blog-card .archive__item-excerpt {
+  margin: 0.35rem 0 0.75rem;
+  color: var(--rs-body);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.blog-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.blog-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-card__tags li {
+  padding: 0.14rem 0.55rem;
+  border: 1px solid var(--rs-accent-line);
+  border-radius: 999px;
+  background: var(--rs-accent-soft);
+  color: var(--rs-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.blog-card__more {
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--rs-accent);
+  text-decoration: none;
+}
+
+.blog-card__more:hover {
+  text-decoration: underline;
+}
+
+.blog-empty {
+  margin-top: 1.4rem;
+  padding: 1.6rem 1.4rem;
+  border: 1px dashed var(--rs-accent-line);
+  border-radius: var(--rs-radius);
+  background: var(--rs-surface);
+  text-align: center;
+}
+
+.blog-empty p {
+  margin: 0;
+  color: var(--rs-muted);
+  font-size: 0.95rem;
+}
+
 /* "See all" call to action used on the homepage */
 .rs-more {
   display: flex;
@@ -1166,7 +1272,8 @@ figure.highlight.has-code-copy:before {
     flex: none;
   }
 
-  .pub-card {
+  .pub-card,
+  .blog-card {
     padding: 1.1rem 1.05rem;
   }
 }

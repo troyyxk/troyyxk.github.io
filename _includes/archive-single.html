@@ -18,7 +18,7 @@
   holds the Chinese copy and falls back to the English text.
 {% endcomment %}
 
-<div class="{{ include.type | default: "list" }}__item{% if post.collection == 'publications' %} pub-card{% endif %}">
+<div class="{{ include.type | default: "list" }}__item{% if post.collection == 'publications' %} pub-card{% elsif post.collection == 'posts' %} blog-card{% endif %}">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
     {% if post.collection == 'publications' and post.image %}
       <div class="pub-card__layout">
@@ -66,6 +66,8 @@
       <span itemprop="headline">
       {% if post.link %}
         <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+      {% elsif post.title_zh %}
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink"><span class="lang-en lang-inline">{{ title }}</span><span class="lang-zh lang-inline">{{ post.title_zh | markdownify | remove: "<p>" | remove: "</p>" }}</span></a>
       {% else %}
         <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
       {% endif %}
@@ -92,15 +94,34 @@
          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}
 
-    {% assign excerpt_text = post.excerpt | markdownify | strip_html | strip %}
-    {% if excerpt_text != "" and site.read_more != 'enabled' %}
-    <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
-    {% elsif excerpt_text != "" and site.read_more == 'enabled' %}
-    <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
+    {% if post.collection == 'posts' and post.description %}
+      <p class="blog-card__desc"><span class="lang-en lang-inline">{{ post.description }}</span><span class="lang-zh lang-inline">{{ post.description_zh | default: post.description }}</span></p>
+    {% else %}
+      {% assign excerpt_text = post.excerpt | markdownify | strip_html | strip %}
+      {% if excerpt_text != "" and site.read_more != 'enabled' %}
+      <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
+      {% elsif excerpt_text != "" and site.read_more == 'enabled' %}
+      <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
+      {% endif %}
+    {% endif %}
+
+    {% if post.collection == 'posts' %}
+      <div class="blog-card__footer">
+        {% if post.tags and post.tags.size > 0 %}
+          <ul class="blog-card__tags">
+            {% for tag in post.tags %}
+              <li>{{ tag }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <a class="blog-card__more" href="{{ base_path }}{{ post.url }}"><span class="lang-en lang-inline">Read Post &rarr;</span><span class="lang-zh lang-inline">阅读全文 &rarr;</span></a>
+      </div>
     {% endif %}
     
     {% if post.collection == 'publications' and post.description %}
       <p><span class="lang-en lang-inline">{{ post.description }}</span><span class="lang-zh lang-inline">{{ post.description_zh | default: post.description }}</span><br /><a href="{{ base_path }}{{ post.url }}"><span class="lang-en lang-inline">View Paper</span><span class="lang-zh lang-inline">查看论文</span></a></p>
+    {% elsif post.collection == 'posts' %}
+      {% comment %}Blog description & link already rendered above.{% endcomment %}
     {% elsif post.description and post.paperurl and post.slidesurl and post.bibtexurl %}
       <p>{{ post.description }}<br /><a href="{{ post.paperurl }}">View Paper</a> | <a href="{{ post.slidesurl }}">Download Slides</a> | <a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
     {% elsif post.description and post.paperurl and post.slidesurl %}
